@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 quarkus = "3.40.1"
 mockito-kotlin = "6.4.0"
 testcontainers = "2.0.5"
