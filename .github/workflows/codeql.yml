@@ -52,24 +52,24 @@ jobs:
 
       - name: Initialize CodeQL (javascript-typescript)
         if: ${{ matrix.language == 'javascript-typescript' }}
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: ${{ matrix.language }}
           build-mode: none
 
       - name: Initialize CodeQL (java-kotlin)
         if: ${{ matrix.language == 'java-kotlin' && github.event_name != 'pull_request' }}
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: ${{ matrix.language }}
           build-mode: autobuild
 
       - name: Autobuild
         if: ${{ matrix.language == 'java-kotlin' && github.event_name != 'pull_request' }}
-        uses: github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
 
       - name: Analyze
         if: ${{ matrix.language != 'java-kotlin' || github.event_name != 'pull_request' }}
-        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           category: /language:${{ matrix.language }}
